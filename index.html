@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cruzeiro Esporte Clube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* TOPO */
+    header {
+      background-color: #002d62;
+      color: white;
+      text-align: center;
+      padding: 3em 1em 2em;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      width: 120px;
+      margin-bottom: 10px;
+      animation: pulse 2s infinite;
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      font-family: 'Anton', sans-serif;
+      margin: 0.2em 0;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.3em;
+      font-style: italic;
+      margin-top: 0.5em;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    nav {
+      background-color: #001a40;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      padding: 1em;
+      display: block;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #004a99;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2em;
+    }
+
+    section {
+      margin-bottom: 3em;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #002d62;
+      font-family: 'Anton', sans-serif;
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    }
+
+    .intro, .vote-section, .galeria, .timeline, .noticias, .redes {
+      background-color: white;
+      padding: 2em;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 1em;
+    }
+
+    select, button {
+      padding: 0.7em;
+      font-size: 1em;
+      margin-top: 0.5em;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button {
+      background-color: #002d62;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 1em;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004a99;
+    }
+
+    #resultado {
+      background-color: #eaf0fa;
+      padding: 1em;
+      border-radius: 5px;
+      margin-top: 1em;
+      font-weight: bold;
+      color: #002d62;
+      transition: opacity 0.5s ease;
+    }
+
+    .grid-idolos {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card-idolo {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      text-align: center;
+      padding: 1em;
+      transition: transform 0.3s ease;
+    }
+
+    .card-idolo:hover {
+      transform: scale(1.05);
+    }
+
+    .card-idolo img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card-idolo h3 {
+      margin: 0.5em 0 0.2em;
+      color: #002d62;
+    }
+
+    .card-idolo p {
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    .timeline ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .timeline li {
+      margin-bottom: 1em;
+      font-size: 1.05em;
+    }
+
+    .timeline strong {
+      color: #002d62;
+    }
+
+    .noticia-card {
+      background-color: white;
+      border-left: 5px solid #002d62;
+      padding: 1em;
+      margin-bottom: 1em;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .noticia-card h3 {
+      margin: 0 0 0.5em;
+      color: #002d62;
+    }
+
+    .noticia-card p {
+      margin: 0;
+      font-size: 0.95em;
+      color: #444;
+    }
+
+    .redes-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 1em;
+    }
+
+    .redes-links a {
+      background-color: #002d62;
+      color: white;
+      padding: 0.7em 1.2em;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .redes-links a:hover {
+      background-color: #004a99;
+    }
+
+    footer {
+      background-color: #002d62;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+      margin-top: 3em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="3279559.jpg" alt="Logo do Cruzeiro">
+    <h1>Cruzeiro Esporte Clube</h1>
+    <p>Paixão azul que atravessa gerações</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="historia.html">História</a></li>
+      <li><a href="elenco.html">Elenco</a></li>
+      <li><a href="titulos.html">Títulos</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="intro">
+      <h2>Bem-vindo à Nação Azul</h2>
+      <p>O Cruzeiro Esporte Clube é mais que um time: é uma paixão que atravessa gerações. Fundado em 1921, o clube se tornou símbolo de Minas Gerais e referência no futebol brasileiro e sul-americano.</p>
+      <p>Com uma história repleta de glórias, o Cruzeiro é bicampeão da Libertadores, tetracampeão brasileiro e hexacampeão da Copa do Brasil. No Mineirão, palco de grandes emoções, a Raposa mostra sua garra e tradição.</p>
+      <p>Vista azul, sinta o coração bater mais forte e venha fazer parte dessa jornada de conquistas e orgulho celeste.</p>
+    </section>
+
+    <section class="vote-section">
+      <h2>Vote no seu jogador favorito</h2>
+      <form id="votoForm">
+        <label for="jogador">Escolha um jogador:</label>
+        <select id="jogador">
+          <option value="Fabricio Bruno">Fabricio Bruno</option>
+          <option value="Lucas Romero">Lucas Romero</option>
+          <option value="Kaio Jorge">Kaio Jorge</option>
+          <option value="Gabriel Barbosa">Gabriel Barbosa</option>
+          <option value="Matheus Pereira">Matheus Pereira</option>     
+             <option value="Cássio Ramos">Cássio Ramos</option>
+        </select>
+        <button type="submit">Votar</button>
+      </form>
+      <p id="resultado"></p>
+    </section>
+
+    <section class="galeria">
+      <h2>Ídolos Eternos</h2>
+      <div class="grid-idolos">
+        <div class="card-idolo">
+          <img src="c993ffc90fc445056ee090a38757d694.jpg" alt="Tostão">
+          <h3>Tostão</h3>
+          <p>Camisa 8, craque da década de 60.</p>
+        </div>
+        <div class="card-idolo">
+          <img src="alex.webp" alt="Alex">
+          <h3>Alex</h3>
+          <p>Maestro da tríplice coroa em 2003.</p>
+        </div>
+        <div class="card-idolo">
+          <img src="f_bio__o_jogador_que_mais_vestiu_a_camisa_do_cruzeiro-50793253dea9bc3b4edb18dba45ffe62.webp" alt="Fábio">
+          <h3>Fábio</h3>
+          <p>Maior goleiro da história do clube.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline">
+      <h2>Linha do Tempo</h2>
+      <ul>
+        <li><strong>1921:</strong> Fundação como Palestra Itália</li>
+        <li><strong>1942:</strong> Renomeado para Cruzeiro EC</li>
+        <li><strong>1976:</strong> Primeira Libertadores</li>
+        <li><strong>2003:</strong> Tríplice Coroa</li>
+        <li><strong>2022:</strong> Retorno à Série A</li>
+      </ul>
+    </section>
+
+    <section class="noticias">
+      <h2>Últimas Notícias</h2>
+      <div class="noticia-card">
+        <h3>⚽ Cruzeiro vence clássico no Mineirão</h3>
+        <p>Com gol de Matheus Pereira, a Raposa venceu por 1x0 e segue firme na Série A.</p>
+      </div>
+      <div class="noticia-card">
+        <h3>🎉 Aniversário de 104 anos do clube</h3>
+        <p>Torcedores celebram com eventos em BH e lançamento de camisa comemorativa.</p>
+      </div>
+    </section>
+
+    <section class="redes">
+      <h2>Siga o Cruzeiro nas Redes</h2>
+      <div class="redes-links">
+        <a href="https://www.instagram.com/cruzeiro" target="_blank">📸 Instagram</a>
+        <a href="https://www.twitter.com/cruzeiro" target="_blank">🐦 Twitter</a>
+        <a href="https://www.facebook.com/cruzeiro" target="_blank">📘 Facebook</a>
+        <a href="https://www.youtube.com/cruzeiro" target="_blank">▶️ YouTube</a>
+      </div>
+    </section>
+
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+      style="margin-top:2em;background:#002d62;color:white;padding:0.8em 1.2em;border:none;border-radius:5px;cursor:pointer;font-weight:bold;">
+      ↑ Voltar ao Topo
+    </button>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cruzeiro EC. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.getElementById('votoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const jogador = document.getElementById('jogador').value;
+      const resultado = document.getElementById('resultado');
+      resultado.style.opacity = 0;
+      setTimeout(() => {
+        resultado.textContent = `Você votou em ${jogador}! Obrigado pelo seu apoio à Raposa.`;
+        resultado.style.opacity = 1;
+      }, 300);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato - Cruzeiro EC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #002d62;
+      color: white;
+      text-align: center;
+      padding: 3em 1em 2em;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 3em;
+      font-family: 'Anton', sans-serif;
+      margin-bottom: 0.5em;
+    }
+
+    nav {
+      background-color: #001a40;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      padding: 1em;
+      display: block;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #004a99;
+    }
+
+    main {
+      max-width: 600px;
+      margin: auto;
+      padding: 2em;
+    }
+
+    form {
+      background-color: white;
+      padding: 2em;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 1em;
+      color: #002d62;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #002d62;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1.5em;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004a99;
+    }
+
+    #confirmacao {
+      margin-top: 1em;
+      font-weight: bold;
+      color: green;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+
+    footer {
+      background-color: #002d62;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+      margin-top: 3em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fale Conosco</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="historia.html">História</a></li>
+      <li><a href="elenco.html">Elenco</a></li>
+      <li><a href="titulos.html">Títulos</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <form id="contatoForm">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="assunto">Assunto:</label>
+      <select id="assunto" name="assunto" required>
+        <option value="">Selecione um assunto</option>
+        <option value="Financeiro">Financeiro</option>
+        <option value="Ingressos">Ingressos</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Outros">Outros</option>
+      </select>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+      <button type="submit">Enviar</button>
+      <p id="confirmacao"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cruzeiro EC. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.getElementById('contatoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const assunto = document.getElementById('assunto').value;
+      const resultado = document.getElementById('confirmacao');
+      resultado.style.opacity = 0;
+      setTimeout(() => {
+        resultado.textContent = `Obrigado, ${nome}! Sua mensagem sobre "${assunto}" foi enviada com sucesso.`;
+        resultado.style.opacity = 1;
+      }, 300);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
